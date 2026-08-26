@@ -2,7 +2,7 @@
 # Every value in seconds of inactivity.
 
 # Where IdleGuard Pro can be purchased (shown by /idleguard status).
-pro-store-link: "https://github.com/"
+pro-store-link: "https://github.com/alicekellings/IdleGuard"
 
 # Warn the player after this much inactivity, then kick after kick-after.
 warn-after: 180

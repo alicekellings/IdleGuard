@@ -1,0 +1,37 @@
+# IdleGuard configuration
+# Every value in seconds of inactivity.
+
+# Where IdleGuard Pro can be purchased (shown by /idleguard status).
+pro-store-link: "https://github.com/"
+
+# Warn the player after this much inactivity, then kick after kick-after.
+warn-after: 180
+kick-after: 300
+
+# How often (seconds) the AFK check task runs.
+check-interval: 5
+
+warn-message: "&e[IdleGuard] &cYou have been inactive. Move or chat to stay!"
+kick-message: "You were kicked for being AFK."
+
+# Worlds where AFK tracking applies. Use "*" for all worlds.
+enabled-worlds:
+  - "*"
+
+# Players with any of these permissions are never marked AFK.
+exempt-permissions:
+  - "idleguard.exempt"
+
+# ------------------------------------------------------------------
+# IdleGuard Pro (unlocks with a Pro license key)
+#   - macro behaviour detection (repeated commands, fixed intervals,
+#     zero-variance movement)   -> /idleguard pro
+#   - random captcha spot-checks to prevent false positives
+#   - Discord webhook notifications
+#   - /idleguard check panel + AFK history
+#   - PlaceholderAPI + LuckPerms + Folia support
+# Get Pro: https://github.com/ (set placeholder to your store link)
+# ------------------------------------------------------------------
+pro-macro-detection:
+  enabled: false
+  # Requires IdleGuard Pro - see https://github.com/ (set placeholder)

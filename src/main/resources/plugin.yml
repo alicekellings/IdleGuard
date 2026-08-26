@@ -1,0 +1,21 @@
+name: IdleGuard
+version: '0.1.0-SNAPSHOT'
+main: dev.idleguard.IdleGuard
+api-version: '1.21'
+authors: [ IdleGuard Dev Team ]
+description: Real-activity detection for Minecraft servers - warns and kicks players who are away or running automation macros.
+website: https://github.com/
+
+commands:
+  idleguard:
+    description: IdleGuard admin commands
+    usage: /idleguard <reload|status>
+    permission: idleguard.admin
+
+permissions:
+  idleguard.admin:
+    description: Use /idleguard commands
+    default: op
+  idleguard.exempt:
+    description: Never marked AFK by IdleGuard
+    default: false

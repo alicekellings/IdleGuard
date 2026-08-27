@@ -5,14 +5,17 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class IdleGuard extends JavaPlugin {
 
     private AfkTracker tracker;
+    private MacroHandler macroHandler;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         tracker = new AfkTracker(this);
-        getServer().getPluginManager().registerEvents(new PlayerActivityListener(this, tracker), this);
+        macroHandler = new MacroHandler(this);
+        getServer().getPluginManager().registerEvents(new PlayerActivityListener(this, tracker, macroHandler), this);
         getCommand("idleguard").setExecutor(new IdleGuardCommand(this));
         tracker.startTask();
+        macroHandler.startTask();
         getLogger().info("IdleGuard enabled.");
     }
 
@@ -20,6 +23,9 @@ public class IdleGuard extends JavaPlugin {
     public void onDisable() {
         if (tracker != null) {
             tracker.stopTask();
+        }
+        if (macroHandler != null) {
+            macroHandler.stopTask();
         }
         getLogger().info("IdleGuard disabled.");
     }
@@ -33,6 +39,11 @@ public class IdleGuard extends JavaPlugin {
         saveDefaultConfig();
         if (tracker != null) {
             tracker.startTask();
+        }
+        if (macroHandler != null) {
+            macroHandler.stopTask();
+            macroHandler.reload();
+            macroHandler.startTask();
         }
     }
 }

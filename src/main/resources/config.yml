@@ -23,15 +23,23 @@ exempt-permissions:
   - "idleguard.exempt"
 
 # ------------------------------------------------------------------
-# IdleGuard Pro (unlocks with a Pro license key)
+# IdleGuard Pro
 #   - macro behaviour detection (repeated commands, fixed intervals,
 #     zero-variance movement)   -> /idleguard pro
 #   - random captcha spot-checks to prevent false positives
 #   - Discord webhook notifications
 #   - /idleguard check panel + AFK history
 #   - PlaceholderAPI + LuckPerms + Folia support
-# Get Pro: https://github.com/ (set placeholder to your store link)
+# Get Pro: https://github.com/alicekellings/IdleGuard
 # ------------------------------------------------------------------
 pro-macro-detection:
   enabled: false
-  # Requires IdleGuard Pro - see https://github.com/ (set placeholder)
+  # What happens when a macro pattern is detected: kick | captcha
+  action: kick
+  # Flag after this many identical chat messages / commands inside the window
+  min-repeat: 4
+  # The detection window, in seconds
+  window-seconds: 60
+  # How long a player has to answer the captcha, in seconds
+  captcha-timeout-seconds: 30
+  kick-message: "&cYou were kicked for suspected macro automation."

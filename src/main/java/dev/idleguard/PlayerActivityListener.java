@@ -27,10 +27,12 @@ public class PlayerActivityListener implements Listener {
 
     private final IdleGuard plugin;
     private final AfkTracker tracker;
+    private final MacroHandler macro;
 
-    public PlayerActivityListener(IdleGuard plugin, AfkTracker tracker) {
+    public PlayerActivityListener(IdleGuard plugin, AfkTracker tracker, MacroHandler macro) {
         this.plugin = plugin;
         this.tracker = tracker;
+        this.macro = macro;
     }
 
     private void mark(Player player) {
@@ -45,16 +47,19 @@ public class PlayerActivityListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onQuit(PlayerQuitEvent event) {
         tracker.remove(event.getPlayer().getUniqueId());
+        macro.remove(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         mark(event.getPlayer());
+        macro.onChat(event.getPlayer(), event.getMessage());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onCommand(PlayerCommandPreprocessEvent event) {
         mark(event.getPlayer());
+        macro.onCommand(event.getPlayer(), event.getMessage());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

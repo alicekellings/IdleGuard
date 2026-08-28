@@ -1,6 +1,5 @@
 package dev.idleguard;
 
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -60,9 +59,9 @@ public class MacroHandler {
         if (pending != null) {
             if (message.trim().equals(pending.code())) {
                 captchas.remove(id);
-                player.sendActionBar(color("&a[IdleGuard] Captcha passed. Welcome back."));
+                player.sendActionBar(ColorUtil.color("&a[IdleGuard] Captcha passed. Welcome back."));
             } else {
-                player.sendActionBar(color("&c[IdleGuard] Wrong code. Type the shown code to confirm you are present."));
+                player.sendActionBar(ColorUtil.color("&c[IdleGuard] Wrong code. Type the shown code to confirm you are present."));
             }
             return;
         }
@@ -88,7 +87,7 @@ public class MacroHandler {
             } else {
                 String message = plugin.getConfig().getString("pro-macro-detection.kick-message",
                         "You were kicked for suspected macro automation.");
-                p.kickPlayer(color(message));
+                p.kickPlayer(ColorUtil.color(message));
             }
         });
     }
@@ -96,7 +95,7 @@ public class MacroHandler {
     private void startCaptcha(Player player) {
         String code = String.format("%04d", random.nextInt(10000));
         captchas.put(player.getUniqueId(), new Captcha(code, System.currentTimeMillis()));
-        player.sendActionBar(color("&e[IdleGuard] &fType this code in chat to confirm you are present: &6" + code));
+        player.sendActionBar(ColorUtil.color("&e[IdleGuard] &fType this code in chat to confirm you are present: &6" + code));
     }
 
     /** Periodically kicks players who never answered their captcha. */
@@ -111,7 +110,7 @@ public class MacroHandler {
                     Player p = plugin.getServer().getPlayer(e.getKey());
                     captchas.remove(e.getKey());
                     if (p != null) {
-                        p.kickPlayer(color("&cYou did not pass the IdleGuard captcha."));
+                        p.kickPlayer(ColorUtil.color("&cYou did not pass the IdleGuard captcha."));
                     }
                 }
             }
@@ -128,9 +127,5 @@ public class MacroHandler {
     public void remove(Player player) {
         captchas.remove(player.getUniqueId());
         detector.remove(player.getUniqueId());
-    }
-
-    private String color(String text) {
-        return ChatColor.translateAlternateColorCodes('&', text);
     }
 }

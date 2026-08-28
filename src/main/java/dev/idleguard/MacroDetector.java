@@ -69,8 +69,4 @@ public final class MacroDetector {
     public void remove(UUID id) {
         history.remove(id);
     }
-
-    public int trackedPlayers() {
-        return history.size();
-    }
 }

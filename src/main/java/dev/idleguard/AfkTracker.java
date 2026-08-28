@@ -1,6 +1,5 @@
 package dev.idleguard;
 
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -55,8 +54,8 @@ public class AfkTracker {
     private void tick() {
         long kickAfter = plugin.getConfig().getLong("kick-after", 300) * 1000L;
         long warnAfter = plugin.getConfig().getLong("warn-after", 180) * 1000L;
-        String kickMessage = color(plugin.getConfig().getString("kick-message", "You were kicked for being AFK."));
-        String warnMessage = color(plugin.getConfig().getString("warn-message", "You have been inactive. Move or chat to stay."));
+        String kickMessage = ColorUtil.color(plugin.getConfig().getString("kick-message", "You were kicked for being AFK."));
+        String warnMessage = ColorUtil.color(plugin.getConfig().getString("warn-message", "You have been inactive. Move or chat to stay."));
 
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             UUID id = player.getUniqueId();
@@ -94,9 +93,5 @@ public class AfkTracker {
             return true;
         }
         return worlds.contains(player.getWorld().getName());
-    }
-
-    private String color(String text) {
-        return ChatColor.translateAlternateColorCodes('&', text);
     }
 }
